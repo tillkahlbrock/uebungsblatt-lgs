@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungsblatt: Alters- und Zahlenrätsel</title>
+<style>
+  :root {
+    --blau: #2563eb;
+    --gruen: #16a34a;
+    --rot: #dc2626;
+    --grau: #6b7280;
+    --hell: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #111827;
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 6px;
+    font-size: 14px;
+  }
+  h1 { font-size: 24px; margin: 18px 0 4px; }
+  .untertitel { color: var(--grau); margin: 0 0 16px; }
+  h2 {
+    font-size: 19px;
+    margin: 28px 0 10px;
+    padding: 6px 10px;
+    background: var(--hell);
+    border-left: 5px solid var(--blau);
+  }
+  .tipp {
+    font-size: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .aufgabe {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .aufgabe .nr { font-weight: 700; margin-right: 6px; }
+  .sterne { color: #f59e0b; font-size: 14px; }
+  .linien {
+    height: 110px;
+    margin-top: 10px;
+    background-image: repeating-linear-gradient(
+      to bottom, transparent 0, transparent 26px, #d1d5db 26px, #d1d5db 27px);
+  }
+  .pruefen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .pruefen input {
+    width: 80px;
+    padding: 4px 6px;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  button {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 4px;
+    background: var(--blau);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button.zweit { background: var(--grau); }
+  .rueck { font-weight: 600; }
+  .rueck.ok { color: var(--gruen); }
+  .rueck.falsch { color: var(--rot); }
+  .loesung {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .loesung.offen { display: block; }
+  code {
+    background: var(--hell);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+  .leiste {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  #loesungsblatt { display: none; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d1d5db; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--hell); }
+
+  @media print {
+    body { padding: 0; }
+    .leiste, .pruefen, .loesung { display: none !important; }
+    .linien { height: 150px; }
+    #loesungsblatt { display: block; break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span>Mathe Klasse 8</span>
+  <span>Lineare Gleichungssysteme</span>
+  <span>Name: ____________________</span>
+</header>
+
+<h1>Übungsblatt: Alters- und Zahlenrätsel</h1>
+<p class="untertitel">Löse jede Aufgabe mit einem Gleichungssystem. Schreibe die Probe und einen Antwortsatz auf.</p>
+
+<div class="leiste">
+  <button onclick="alleLoesungen(true)">Alle Lösungen zeigen</button>
+  <button class="zweit" onclick="alleLoesungen(false)">Alle Lösungen verbergen</button>
+  <button class="zweit" onclick="window.print()">Drucken</button>
+</div>
+
+<h2>Teil A: Altersrätsel</h2>
+<div class="tipp">
+  <strong>So gehst du vor:</strong> 1. Variablen festlegen. 2. Jeden Satz in eine Gleichung übersetzen.
+  3. Gleichungssystem lösen. 4. Probe. 5. Antwortsatz.<br>
+  „in 4 Jahren“ → bei <em>beiden</em> Personen <code>+ 4</code> &nbsp;·&nbsp;
+  „vor 2 Jahren“ → bei <em>beiden</em> Personen <code>− 2</code>
+</div>
+
+<div id="aufgaben-a"></div>
+
+<h2>Teil B: Zahlenrätsel</h2>
+<div class="tipp">
+  <strong>Übersetzungshilfe:</strong> „das Dreifache der Summe“ → <code>3 · (x + y)</code> &nbsp;·&nbsp;
+  „das Doppelte der Differenz“ → <code>2 · (x − y)</code> &nbsp;·&nbsp;
+  „die Hälfte der Summe“ → <code>½ · (x + y)</code><br>
+  Die Klammer ist wichtig! Tipp: Teile zuerst beide Gleichungen, dann addiere sie.
+</div>
+
+<div id="aufgaben-b"></div>
+
+<section id="loesungsblatt">
+  <h1>Lösungen</h1>
+  <table>
+    <thead><tr><th>Nr.</th><th>Ansatz</th><th>Lösung</th></tr></thead>
+    <tbody id="loesungstabelle"></tbody>
+  </table>
+</section>
+
+<script>
+  const aufgaben = {
+    a: [
+      {
+        nr: "A1", sterne: 2,
+        text: "Lena ist jetzt halb so alt wie ihr Vater. In 4 Jahren sind beide zusammen 62 Jahre alt. Wie alt sind beide jetzt?",
+        felder: ["Lena", "Vater"], werte: [18, 36],
+        ansatz: "<code>l = ½ · v</code> und <code>(l + 4) + (v + 4) = 62</code>, also <code>l + v = 54</code>",
+        loesung: "Lena ist 18 Jahre alt, der Vater 36 Jahre."
+      },
+      {
+        nr: "A2", sterne: 2,
+        text: "Tom ist jetzt ein Drittel so alt wie seine Mutter. In 2 Jahren sind beide zusammen 56 Jahre alt. Wie alt sind beide jetzt?",
+        felder: ["Tom", "Mutter"], werte: [13, 39],
+        ansatz: "<code>t = ⅓ · m</code> und <code>(t + 2) + (m + 2) = 56</code>, also <code>t + m = 52</code>",
+        loesung: "Tom ist 13 Jahre alt, die Mutter 39 Jahre."
+      },
+      {
+        nr: "A3", sterne: 2,
+        text: "Eine Oma ist jetzt viermal so alt wie ihre Enkelin. In 5 Jahren sind beide zusammen 85 Jahre alt. Wie alt sind beide jetzt?",
+        felder: ["Enkelin", "Oma"], werte: [15, 60],
+        ansatz: "<code>o = 4 · e</code> und <code>(e + 5) + (o + 5) = 85</code>, also <code>e + o = 75</code>",
+        loesung: "Die Enkelin ist 15 Jahre alt, die Oma 60 Jahre."
+      },
+      {
+        nr: "A4", sterne: 2,
+        text: "Sara ist jetzt halb so alt wie ihre Tante. Vor 2 Jahren waren beide zusammen 41 Jahre alt. Wie alt sind beide jetzt?",
+        felder: ["Sara", "Tante"], werte: [15, 30],
+        ansatz: "<code>s = ½ · t</code> und <code>(s − 2) + (t − 2) = 41</code>, also <code>s + t = 45</code>",
+        loesung: "Sara ist 15 Jahre alt, die Tante 30 Jahre. Achtung: „vor 2 Jahren“ heißt minus 2 bei beiden."
+      },
+      {
+        nr: "A5", sterne: 3,
+        text: "Ein Vater ist jetzt dreimal so alt wie sein Sohn. In 12 Jahren ist der Vater nur noch doppelt so alt wie der Sohn. Wie alt sind beide jetzt?",
+        felder: ["Sohn", "Vater"], werte: [12, 36],
+        ansatz: "<code>v = 3 · s</code> und <code>v + 12 = 2 · (s + 12)</code>",
+        loesung: "Der Sohn ist 12 Jahre alt, der Vater 36 Jahre. Achtung: Der Sohn wird auch 12 Jahre älter, deshalb steht eine Klammer."
+      }
+    ],
+    b: [
+      {
+        nr: "B1", sterne: 1,
+        text: "Das Doppelte der Summe zweier Zahlen gibt 20, das Dreifache der Differenz dieser Zahlen gibt 6. Wie heißen die Zahlen?",
+        felder: ["1. Zahl", "2. Zahl"], werte: [6, 4],
+        ansatz: "<code>2 · (x + y) = 20</code> → <code>x + y = 10</code>; <code>3 · (x − y) = 6</code> → <code>x − y = 2</code>",
+        loesung: "Die Zahlen sind 6 und 4."
+      },
+      {
+        nr: "B2", sterne: 2,
+        text: "Das Dreifache der Summe zweier Zahlen gibt 6, das Vierfache der Differenz dieser Zahlen gibt 0. Wie heißen die Zahlen?",
+        felder: ["1. Zahl", "2. Zahl"], werte: [1, 1],
+        ansatz: "<code>3 · (x + y) = 6</code> → <code>x + y = 2</code>; <code>4 · (x − y) = 0</code> → <code>x − y = 0</code>",
+        loesung: "Die Zahlen sind 1 und 1."
+      },
+      {
+        nr: "B3", sterne: 2,
+        text: "Das Fünffache der Summe zweier Zahlen gibt 15, das Dreifache der Differenz dieser Zahlen gibt 15. Wie heißen die Zahlen?",
+        felder: ["1. Zahl", "2. Zahl"], werte: [4, -1],
+        ansatz: "<code>5 · (x + y) = 15</code> → <code>x + y = 3</code>; <code>3 · (x − y) = 15</code> → <code>x − y = 5</code>",
+        loesung: "Die Zahlen sind 4 und −1. Auch negative Zahlen sind erlaubt."
+      },
+      {
+        nr: "B4", sterne: 2,
+        text: "Die Hälfte der Summe zweier Zahlen gibt 6, das Doppelte der Differenz dieser Zahlen gibt 4. Wie heißen die Zahlen?",
+        felder: ["1. Zahl", "2. Zahl"], werte: [7, 5],
+        ansatz: "<code>½ · (x + y) = 6</code> → <code>x + y = 12</code> (mal 2!); <code>2 · (x − y) = 4</code> → <code>x − y = 2</code>",
+        loesung: "Die Zahlen sind 7 und 5."
+      },
+      {
+        nr: "B5", sterne: 2,
+        text: "Das Doppelte der Summe zweier Zahlen gibt 9, das Doppelte der Differenz dieser Zahlen gibt 3. Wie heißen die Zahlen?",
+        felder: ["1. Zahl", "2. Zahl"], werte: [3, 1.5],
+        ansatz: "<code>2 · (x + y) = 9</code> → <code>x + y = 4,5</code>; <code>2 · (x − y) = 3</code> → <code>x − y = 1,5</code>",
+        loesung: "Die Zahlen sind 3 und 1,5."
+      }
+    ]
+  };
+
+  function sterne(n) {
+    return "★".repeat(n) + "☆".repeat(3 - n);
+  }
+
+  function zahl(text) {
+    const t = text.trim().replace(",", ".").replace("−", "-");
+    if (t === "") return NaN;
+    if (t.includes("/")) {
+      const [z, n] = t.split("/").map(Number);
+      return z / n;
+    }
+    return Number(t);
+  }
+
+  function baue(liste, zielId) {
+    const ziel = document.getElementById(zielId);
+    liste.forEach((a) => {
+      const box = document.createElement("div");
+      box.className = "aufgabe";
+      box.innerHTML = `
+        <div><span class="nr">${a.nr}</span><span class="sterne">${sterne(a.sterne)}</span></div>
+        <div>${a.text}</div>
+        <div class="linien"></div>
+        <div class="pruefen">
+          <label>${a.felder[0]}: <input id="${a.nr}-0" inputmode="decimal"></label>
+          <label>${a.felder[1]}: <input id="${a.nr}-1" inputmode="decimal"></label>
+          <button onclick="pruefe('${a.nr}')">Prüfen</button>
+          <button class="zweit" onclick="zeige('${a.nr}')">Lösung</button>
+          <span class="rueck" id="${a.nr}-rueck"></span>
+        </div>
+        <div class="loesung" id="${a.nr}-loesung">
+          <strong>Ansatz:</strong> ${a.ansatz}<br>
+          <strong>Lösung:</strong> ${a.loesung}
+        </div>`;
+      ziel.appendChild(box);
+
+      const zeile = document.createElement("tr");
+      zeile.innerHTML = `<td>${a.nr}</td><td>${a.ansatz}</td><td>${a.loesung}</td>`;
+      document.getElementById("loesungstabelle").appendChild(zeile);
+    });
+  }
+
+  function finde(nr) {
+    return [...aufgaben.a, ...aufgaben.b].find((a) => a.nr === nr);
+  }
+
+  function pruefe(nr) {
+    const a = finde(nr);
+    const w0 = zahl(document.getElementById(nr + "-0").value);
+    const w1 = zahl(document.getElementById(nr + "-1").value);
+    const rueck = document.getElementById(nr + "-rueck");
+    if (isNaN(w0) || isNaN(w1)) {
+      rueck.textContent = "Bitte beide Felder ausfüllen.";
+      rueck.className = "rueck falsch";
+      return;
+    }
+    const ok = Math.abs(w0 - a.werte[0]) < 1e-9 && Math.abs(w1 - a.werte[1]) < 1e-9;
+    rueck.textContent = ok ? "✓ Richtig!" : "✗ Noch nicht richtig. Mach die Probe!";
+    rueck.className = "rueck " + (ok ? "ok" : "falsch");
+  }
+
+  function zeige(nr) {
+    document.getElementById(nr + "-loesung").classList.toggle("offen");
+  }
+
+  function alleLoesungen(offen) {
+    document.querySelectorAll(".loesung").forEach((el) => el.classList.toggle("offen", offen));
+  }
+
+  baue(aufgaben.a, "aufgaben-a");
+  baue(aufgaben.b, "aufgaben-b");
+</script>
+</body>
+</html>
